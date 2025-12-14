@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday!</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Jost:wght@400;700&display=swap");
+
+    * {
+      margin: 0px;
+      padding: 0px;
+      box-sizing: border-box;
+      font-family: "Jost", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(100deg, #9b59b6, #c77ddb);
+      margin: 0;
+      overflow: hidden;
+    }
+
+    body.fade-out {
+      opacity: 0;
+      transition: opacity 0.6s;
+    }
+
+    #canvas-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .slider-container {
+      width: 100%;
+      height: 100vh;
+      background: transparent;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .slider-images {
+      display: flex;
+      align-items: center;
+      gap: 21px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .slider-images img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .slider-img {
+      width: 110px;
+      border-radius: 6px;
+      cursor: pointer;
+      position: relative;
+      transition: 0.7s ease;
+      z-index: 3;
+    }
+
+    .slider-images .slider-img:first-child,
+    .slider-images .slider-img:last-child {
+      height: 320px;
+    }
+
+    .slider-images .slider-img:nth-child(2),
+    .slider-images .slider-img:nth-child(6) {
+      height: 400px;
+    }
+
+    .slider-images .slider-img:nth-child(3),
+    .slider-images .slider-img:nth-child(4),
+    .slider-images .slider-img:nth-child(5) {
+      height: 450px;
+    }
+
+    h1 {
+      font-family: "Jost", sans-serif;
+      font-size: 34px;
+      font-weight: 700;
+      text-align: center;
+      text-transform: uppercase;
+      color: #fff;
+      position: absolute;
+      top: 50%;
+      left: -5%;
+      transform: rotate(270deg);
+      transition: 0.7s ease;
+    }
+
+    .details {
+      position: absolute;
+      bottom: 43px;
+      left: 43px;
+    }
+
+    .slider-img .details {
+      left: 50%;
+      transform: translateX(-50%);
+      width: max-content;
+    }
+
+    .details .btn-group {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .details h2 {
+      font-family: "Jost", sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      text-align: left;
+      line-height: 44px;
+      text-align: left;
+      color: #fff;
+      text-transform: uppercase;
+      transition: 0.7s ease;
+      display: none;
+    }
+
+    .details p {
+      font-family: "Jost", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      text-align: left;
+      line-height: 33px;
+      text-align: left;
+      color: #fff;
+      text-transform: uppercase;
+      transition: 0.7s ease;
+      display: none;
+    }
+
+    .slider-img.active {
+      width: 400px !important;
+      height: 450px !important;
+    }
+
+    .slider-img.active h1 {
+      display: none;
+    }
+
+    .slider-img.active .details p,
+    .slider-img.active .details h2 {
+      display: block;
+    }
+
+    .gallery-btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 32px;
+      z-index: 10;
+      position: relative;
+    }
+
+    .btn {
+      background: linear-gradient(0deg, #8e44ad, #c77ddb);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(142, 68, 173, 0.4);
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(142, 68, 173, 0.6);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="canvas-container"></div>
+
+  <section class="slider-container">
+    <div class="slider-images">
+      <div class="slider-img">
+        <img src="e3ecee15-67af-42a0-a603-c272209b891d.jpg" alt="1" />
+        <h1>NAME1</h1>
+        <div class="details">
+          <h2>NAME1</h2>
+        </div>
+      </div>
+      <div class="slider-img">
+        <img src="9497fdbf-1af0-4769-8e00-64541cdaf3b1.jpg" alt="2" />
+        <h1>NAME2</h1>
+        <div class="details">
+          <h2>NAME2</h2>
+        </div>
+      </div>
+      <div class="slider-img">
+        <img src="7e79ba4c-f2c5-4d50-a6d2-12e42baa72d6.jpg" alt="3" />
+        <h1>NAME3</h1>
+        <div class="details">
+          <h2>NAME3</h2>
+        </div>
+      </div>
+      <div class="slider-img active">
+        <img src="61afc17c-a738-48ce-9542-cd08f9f1a4c2.jpg" alt="4" />
+        <h1>NAME4</h1>
+        <div class="details">
+          <h2>NAME4</h2>
+        </div>
+      </div>
+      <div class="slider-img">
+        <img src="7f3aee92-de71-4991-bff4-22449b27052f.jpg" alt="5" />
+        <h1>NAME5</h1>
+        <div class="details">
+          <h2>NAME5</h2>
+        </div>
+      </div>
+      <div class="slider-img">
+        <img src="1ea31369-e77a-46c3-8558-2bdb914e02e7.jpg" alt="6" />
+        <h1>NAME6</h1>
+        <div class="details">
+          <h2>NAME6</h2>
+        </div>
+      </div>
+      <div class="slider-img">
+        <img src="eddcd1f1-100d-4c32-afd9-aa0ce3e9cb78.jpg" alt="7" />
+        <h1>NAME7</h1>
+        <div class="details">
+          <h2>NAME7</h2>
+        </div>
+      </div>
+    </div>
+    <div class="gallery-btn-group">
+      <a href="gallery2.html" class="btn">Back</a>
+      <a href="finalmessages.html" class="btn">Next Slide</a>
+    </div>
+  </section>
+
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script>
+    jQuery(document).ready(function ($) {
+      $(".slider-img").on("click", function () {
+        $(".slider-img").removeClass("active");
+        $(this).addClass("active");
+      });
+    });
+
+
+    // Three.js Purple Heart Background
+    const container = document.getElementById('canvas-container');
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    container.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.z = 30;
+
+    const x = 0, y = 0;
+    const heartShape = new THREE.Shape();
+    heartShape.moveTo(x + 0.5, y + 0.5);
+    heartShape.bezierCurveTo(x + 0.5, y + 0.5, x + 1, y, x, y);
+    heartShape.bezierCurveTo(x - 1, y, x - 1, y + 1.5, x - 1, y + 1.5);
+    heartShape.bezierCurveTo(x - 1, y + 2.5, x + 0.5, y + 3.5, x + 0.5, y + 3.5);
+    heartShape.bezierCurveTo(x + 0.5, y + 3.5, x + 2, y + 2.5, x + 2, y + 1.5);
+    heartShape.bezierCurveTo(x + 2, y + 1.5, x + 2, y, x + 1, y);
+    heartShape.bezierCurveTo(x + 0.5, y, x + 0.5, y + 0.5, x + 0.5, y + 0.5);
+
+    const extrudeSettings = {
+      depth: 0.5,
+      bevelEnabled: true,
+      bevelSegments: 3,
+      bevelSize: 0.2,
+      bevelThickness: 0.3
+    };
+
+    const heartGeometry = new THREE.ExtrudeGeometry(heartShape, extrudeSettings);
+
+    // Purple hearts
+    const hearts = [];
+    const colors = [
+      0x9b59b6, 0xc77ddb, 0xe8a4f0, 0xd8b3e8,
+      0xb994d1, 0xa87cc8, 0x8e44ad, 0xba68c8
+    ];
+
+    for (let i = 0; i < 25; i++) {
+      const material = new THREE.MeshPhongMaterial({
+        color: colors[Math.floor(Math.random() * colors.length)],
+        emissive: 0x8e44ad,
+        emissiveIntensity: 0.1,
+        shininess: 100,
+        transparent: true,
+        opacity: 0.9
+      });
+
+      const heart = new THREE.Mesh(heartGeometry, material);
+
+      heart.position.x = (Math.random() - 0.5) * 50;
+      heart.position.y = (Math.random() - 0.5) * 50;
+      heart.position.z = (Math.random() - 0.5) * 50;
+
+      const scale = Math.random() * 0.8 + 0.5;
+      heart.scale.set(scale, scale, scale);
+
+      heart.rotation.x = Math.random() * Math.PI;
+      heart.rotation.y = Math.random() * Math.PI;
+
+      heart.userData = {
+        speedX: Math.random() * 0.02 - 0.01,
+        speedY: Math.random() * 0.02 - 0.01,
+        speedZ: Math.random() * 0.02 - 0.01,
+        rotationSpeedX: Math.random() * 0.01,
+        rotationSpeedY: Math.random() * 0.01,
+        originalX: heart.position.x,
+        originalY: heart.position.y,
+        originalZ: heart.position.z,
+        floatDistance: 2 + Math.random() * 3
+      };
+
+      scene.add(heart);
+      hearts.push(heart);
+    }
+
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+    scene.add(ambientLight);
+
+    const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+    directionalLight.position.set(1, 1, 1);
+    scene.add(directionalLight);
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      hearts.forEach(heart => {
+        const time = Date.now() * 0.001;
+        heart.position.x = heart.userData.originalX + Math.sin(time * heart.userData.speedX * 10) * heart.userData.floatDistance;
+        heart.position.y = heart.userData.originalY + Math.sin(time * heart.userData.speedY * 10) * heart.userData.floatDistance;
+        heart.position.z = heart.userData.originalZ + Math.sin(time * heart.userData.speedZ * 10) * heart.userData.floatDistance;
+
+        heart.rotation.x += heart.userData.rotationSpeedX;
+        heart.rotation.y += heart.userData.rotationSpeedY;
+      });
+
+      renderer.render(scene, camera);
+    }
+
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    document.querySelectorAll('a[href]').forEach(link => {
+      link.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href && !href.startsWith('#') && !href.startsWith('javascript')) {
+          e.preventDefault();
+          document.body.classList.add('fade-out');
+          setTimeout(() => {
+            window.location.href = href;
+          }, 600);
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
